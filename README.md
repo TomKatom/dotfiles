@@ -15,6 +15,7 @@ Each top-level directory except `system/` is a stow package that mirrors `$HOME`
 | `bin`     | Scripts for `~/.local/bin` (`powermenu`, `dnd`)                    |
 | `eza`     | `ls` replacement (theme)                                           |
 | `fuzzel`  | Application launcher                                               |
+| `gdb`     | GDB with pwndbg: `dbg` TUI layout, Catppuccin colors               |
 | `git`     | Git pager settings (delta); identity stays in untracked `~/.gitconfig` |
 | `gtk`     | GTK 3/4 settings (adw-gtk3-dark, Papirus icons) and Catppuccin CSS |
 | `hypr`    | Hyprland (Lua config + modules), hypridle, hyprlock, hyprpaper, hyprsunset |

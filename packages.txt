@@ -13,6 +13,7 @@ eza
 fd
 fuzzel
 fzf
+gdb
 git
 git-delta
 gnome-keyring
@@ -47,6 +48,7 @@ pipewire-alsa
 pipewire-jack
 pipewire-pulse
 playerctl
+pwndbg
 pyright
 qbittorrent
 qt5-wayland

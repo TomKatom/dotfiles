@@ -1,0 +1,50 @@
+source /usr/share/pwndbg/gdbinit.py
+source ~/.config/gdb/catppuccin-macchiato.py
+
+# pwndbg trusts every directory. Restore GDB's default so that debugging an untrusted
+# binary can't run its scripts; load a project's own file with `source .gdbinit`.
+set auto-load safe-path $debugdir:$datadir/auto-load
+set auto-load local-gdbinit off
+
+shell mkdir -p ~/.local/state/gdb
+set history filename ~/.local/state/gdb/history
+set history size 50000
+set history remove-duplicates unlimited
+
+set print object on
+set print static-members off
+# pwndbg turns step-mode on, which makes `step` ignore skips.
+set step-mode off
+# `*` doesn't match `/`, so each directory depth needs its own glob.
+skip -gfi /usr/include/c++/*/*
+skip -gfi /usr/include/c++/*/*/*
+skip -gfi /usr/include/c++/*/*/*/*
+
+set show-tips off
+set context-code-tabstop 4
+set tui tab-width 4
+# Its cursor movement escapes end up as text in the TUI command window.
+set context-reserve-lines never
+
+# A context section without a window is printed to cmd on every stop.
+tui new-layout dbg {-horizontal {pwndbg_code 3 pwndbg_disasm 3 cmd 4} 1 {{-horizontal pwndbg_legend 8 pwndbg_control 2} 0 pwndbg_regs 5 pwndbg_stack 3 pwndbg_backtrace 2 pwndbg_expressions 2 pwndbg_threads 1} 1} 1 status 1
+
+python
+# Panes only start receiving output at the first prompt after they open, so a program
+# that is already stopped needs its context printed again then.
+def fill_panes():
+    gdb.events.before_prompt.disconnect(fill_panes)
+    gdb.execute("context")
+end
+
+define dbg
+    layout dbg
+    focus cmd
+    if $_inferior_thread_count
+        python gdb.events.before_prompt.connect(fill_panes)
+    end
+end
+document dbg
+Open the TUI with source, disassembly, registers, stack, backtrace, watches and threads.
+Without source, `layout pwndbg` gives disassembly the whole pane. C-x a leaves the TUI.
+end
