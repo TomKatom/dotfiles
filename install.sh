@@ -11,6 +11,7 @@ PACKAGES=(
     bin
     eza
     fuzzel
+    gdb
     git
     gtk
     hypr
